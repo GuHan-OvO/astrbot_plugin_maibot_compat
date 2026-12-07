@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+# AstrBot 的 get_astrbot_root() 默认取 os.getcwd()，误跑可能生成这个目录
+data/
+# 本地状态文件（含本机路径/实例标识，不入库）
+项目当前状态.md
+pip-metadata-*/
+pip-unpack-*/

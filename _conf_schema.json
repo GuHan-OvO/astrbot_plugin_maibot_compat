@@ -1,0 +1,117 @@
+{
+  "runner_mode": {
+    "type": "string",
+    "description": "Runner 实现",
+    "hint": "embedded=自带 Runner（不需要 MaiBot 源码，默认）；maibot=复用 MaiBot 的 runner，仅用于 A/B 对照调试。",
+    "default": "embedded",
+    "options": [
+      "embedded",
+      "maibot"
+    ]
+  },
+  "runner_env_mode": {
+    "type": "string",
+    "description": "自带 Runner 的运行环境",
+    "hint": "vendored=用宿主解释器 + 插件内置的 maibot_sdk（零网络，默认）；venv=另建专用 venv 并 pip 安装 SDK。",
+    "default": "vendored",
+    "options": [
+      "vendored",
+      "venv"
+    ]
+  },
+  "runner_env_dir": {
+    "type": "string",
+    "description": "venv 模式的专用环境目录",
+    "hint": "仅 runner_env_mode=venv 时使用；留空=插件数据目录下的 runner_env。",
+    "default": ""
+  },
+  "runner_python": {
+    "type": "string",
+    "description": "显式指定的 Runner 解释器",
+    "hint": "填了就用它（需已装 maibot-plugin-sdk，或依赖内置 SDK）。留空自动选。",
+    "default": ""
+  },
+  "runner_env_auto_install": {
+    "type": "bool",
+    "description": "venv 模式自动安装 SDK",
+    "hint": "开启后首次启动自动 pip install maibot-plugin-sdk（需要网络）。vendored 模式不受影响。",
+    "default": true
+  },
+  "runner_auto_install_plugin_deps": {
+    "type": "bool",
+    "description": "自动安装插件依赖",
+    "hint": "打开后，插件 manifest 声明了 Python 依赖且当前环境缺包时，会自动 pip install 到该插件的 .deps 目录（需要网络）。默认关闭。",
+    "default": false
+  },
+  "maibot_source_dir": {
+    "type": "string",
+    "description": "MaiBot 源码目录（仅 maibot 模式）",
+    "hint": "runner_mode=maibot 时 Runner 以 `python -m src.plugin_runtime.runner.runner_main` 启动，必须是含 src/plugin_runtime 的源码根目录。",
+    "default": "C:\\Github\\MaiBot"
+  },
+  "maibot_venv_python": {
+    "type": "string",
+    "description": "MaiBot venv 的 python.exe（仅 maibot 模式）",
+    "hint": "MaiBot 插件及其依赖只装在这个 venv，不会污染 AstrBot 的 venv。",
+    "default": "C:\\Github\\MaiBot\\.venv\\Scripts\\python.exe"
+  },
+  "maibot_plugins_dir": {
+    "type": "string",
+    "description": "MaiBot 插件安装目录",
+    "hint": "每个插件是这里的一个子目录（含 _manifest.json 与 plugin.py）。留空用插件数据目录下的 maibot_plugins。",
+    "default": ""
+  },
+  "maibot_instance_dir": {
+    "type": "string",
+    "description": "MaiBot 实例目录（插件数据/临时/日志）",
+    "hint": "Runner 的 data/plugins、temp/plugins、logs 都在这里，避免写进 MaiBot 源码目录。留空用插件数据目录下的 maibot_instance。",
+    "default": ""
+  },
+  "host_version": {
+    "type": "string",
+    "description": "报给插件的 MaiBot 主程序版本",
+    "hint": "插件 manifest 的 host_application 区间按这个值校验。",
+    "default": "1.4.9"
+  },
+  "force_plugin_compatibility": {
+    "type": "bool",
+    "description": "跳过插件的 Host/SDK 版本校验",
+    "hint": "兼容层不是真正的 MaiBot，默认开启以免明明能跑的插件被版本区间挡掉；被跳过的插件会在日志里留一条 warning。",
+    "default": true
+  },
+  "plugin_type_filter": {
+    "type": "string",
+    "description": "Runner 加载的插件类型过滤",
+    "hint": "默认 not_adapter：绝不加载声明 adapter 的插件。AstrBot 已连 NapCat 时启用 MaiBot 的 OneBot 适配器会造成双连接、双回复。",
+    "default": "not_adapter"
+  },
+  "startup_timeout": {
+    "type": "int",
+    "description": "等待 Runner 就绪超时（秒）",
+    "hint": "首次加载或装了很多插件时可以调大。",
+    "default": 60
+  },
+  "health_interval": {
+    "type": "int",
+    "description": "Runner 健康检查间隔（秒）",
+    "hint": "心跳失败会按 max_restart_attempts 重启子进程。",
+    "default": 30
+  },
+  "max_restart_attempts": {
+    "type": "int",
+    "description": "Runner 自动重启最大次数",
+    "hint": "连续重启达到上限后停止重启，避免死循环。",
+    "default": 3
+  },
+  "maisaka_append_via_event": {
+    "type": "bool",
+    "description": "maisaka.context.append(replyable=True) 时注入合成事件让 bot 真的走回复流程",
+    "default": false,
+    "hint": "默认关闭；开启后受同会话 10s 限频约束，注入事件带 compat_injected 标记防环"
+  },
+  "maisaka_append_min_interval": {
+    "type": "int",
+    "description": "同一会话两次注入之间的最小间隔（秒）",
+    "default": 10
+  }
+}

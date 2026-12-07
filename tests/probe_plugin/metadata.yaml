@@ -1,0 +1,4 @@
+name: astrbot_plugin_maibot_e2e_probe
+version: v0.0.1
+author: GuHan-OvO
+desc: 仅测试用：通过 webchat 入站通道投递一条消息并抓回回复

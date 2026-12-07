@@ -1,0 +1,67 @@
+{
+  "manifest_version": 2,
+  "id": "mai.compat.selftest",
+  "version": "0.0.1",
+  "name": "兼容层能力自检",
+  "description": "兼容层自带的测试插件：验证 config.get / llm.generate / send.text 三个能力",
+  "author": {
+    "name": "GuHan-OvO",
+    "url": "https://github.com/Mai-with-u/maibot-plugin-sdk"
+  },
+  "license": "AGPL-3.0-or-later",
+  "urls": {
+    "repository": "https://github.com/Mai-with-u/maibot-plugin-sdk",
+    "homepage": "https://github.com/Mai-with-u/maibot-plugin-sdk",
+    "documentation": "https://github.com/Mai-with-u/maibot-plugin-sdk/blob/main/docs/guide.md",
+    "issues": "https://github.com/Mai-with-u/maibot-plugin-sdk/issues"
+  },
+  "host_application": {
+    "min_version": "1.0.0",
+    "max_version": "1.99.99"
+  },
+  "sdk": {
+    "min_version": "2.0.0",
+    "max_version": "2.99.99"
+  },
+  "dependencies": [],
+  "capabilities": [
+    "send.text",
+    "config.get",
+    "llm.generate",
+    "api.call",
+    "render.html2png",
+    "tool.get_definitions",
+    "message.get_by_id",
+    "tool.register",
+    "send.custom",
+    "maisaka.proactive.trigger",
+    "chat.get_all_streams",
+    "chat.get_group_streams",
+    "chat.get_private_streams",
+    "chat.get_stream_by_group_id",
+    "chat.get_stream_by_user_id",
+    "chat.open_session",
+    "chat.get_avatar",
+    "send_message",
+    "send.command",
+    "personality.get_current",
+    "person.get_id_by_name",
+    "knowledge.search",
+    "web.fetch",
+    "emoji.get_all",
+    "emoji.get_random",
+    "database.get",
+    "database.save",
+    "database.count",
+    "database.delete",
+    "maisaka.context.append",
+    "frequency.get_adjust"
+  ],
+  "i18n": {
+    "default_locale": "zh-CN",
+    "supported_locales": [
+      "zh-CN"
+    ]
+  },
+  "plugin_type": "extension"
+}

@@ -1,0 +1,7 @@
+name: astrbot_plugin_maibot_compat
+display_name: MaiBot 插件兼容层
+short_desc: 在 AstrBot 里直接加载并运行 MaiBot 插件
+desc: 让 AstrBot 直接加载并运行 MaiBot 市场插件。MaiBot 插件跑在 MaiBot 自己的 venv 子进程里（src/plugin_runtime/runner），宿主能力由 AstrBot 提供。P0 支持 send.text / config.get / llm.generate 三个能力。
+version: v0.1.0
+author: GuHan-OvO
+astrbot_version: ">=4.29.0"
